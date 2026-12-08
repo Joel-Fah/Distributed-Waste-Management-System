@@ -12,6 +12,7 @@ strict: true
 
 exclude_docs: |
   requirements.txt
+  templates/
 
 theme:
   name: material
