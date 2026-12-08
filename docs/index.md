@@ -25,3 +25,5 @@ Mosquitto MQTT.
 
 Every group writes only inside its own folder under `docs/`. See
 [Contributing to the docs](CONTRIBUTING-docs.md).
+
+See [missing](nope.md).
