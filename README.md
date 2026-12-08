@@ -276,3 +276,4 @@ python generate_reports.py --count 50 --bbox "<lat_min>,<lon_min>,<lat_max>,<lon
 | 3 | SPF marks the request COLLECTED | Status propagates over the real‑time channel to all connected clients within seconds; the location's amount bucket is reset to clear. |
 | 3 | A second district's operator logs in | They see only their jurisdiction's waste locations and requests. |
 
+x
