@@ -43,7 +43,7 @@ info:
     a cell is the sum of the scores of its locations. `weight` is the raw score
     divided by the largest raw score among the cells returned, so it is always
     between 0 and 1, and it is 0 for every cell when the largest raw score is
-    0. With `weighting=count` the raw score is simply the number of locations
+    zero. With `weighting=count` the raw score is simply the number of locations
     in the cell. The formula is part of the contract, so that two heatmaps of
     the same data agree.
 
