@@ -24,7 +24,7 @@ The contract is `docs/api/analytics-export.yaml` (OpenAPI 3.1), shown below. It 
 
 <swagger-ui src="../../api/analytics-export.yaml"/>
 
-If the view above shows an error, `analytics.yaml` is not published yet. This is how the contract looks when both files are present (contract 0.1.0):
+If the view above shows an error, `analytics.yaml` is not published yet. This is how the contract looks when both files are present (contract 0.2.0):
 
 ![Swagger UI showing the Feature 47 contract: the description, the four operations under Export (GET heatmap, POST reports, GET report status, GET download) and the schemas HeatmapProperties, Heatmap, ReportSection, ExportRequest and ExportJob.](../assets/export-contract-swagger.png)
 
@@ -42,6 +42,8 @@ If the view above shows an error, `analytics.yaml` is not published yet. This is
 - A report job pins one snapshot: all sections use the same `as_of`, so the numbers match. The job calls `summary` once, then passes the returned `data_as_of` as `as_of` to `timeseries` and `areas`.
 - Creating a job twice with the same `Idempotency-Key` and the same body returns the same job; the key is remembered for 24 hours. A different body with the same key gives `409`.
 - A tenant can have at most 2 active jobs; a third gets `429` with `Retry-After`.
+- Rate limits per caller, enforced by the gateway: 30 requests per minute for `heatmap` and `download`, 10 for creating a job, 60 for polling.
+- Every response carries `X-Request-Id`, and every error body carries the same value as `request_id`. Quote it when reporting a problem.
 
 ## Data model
 
@@ -66,6 +68,7 @@ Not implemented yet. The provisional values below will become settings:
 | `JOB_NOT_FOUND` | 404 | No such job, or it belongs to another user or tenant |
 | `JOB_NOT_READY` | 409 | The job has no file yet, or it failed |
 | `JOB_EXPIRED` | 410 | The file was removed after its retention period |
+| `READ_MODEL_NOT_READY` | 503 | The analytics read model has not finished its first poll (defined in `analytics.yaml`) |
 
 A failed job reports `RENDER_FAILED`, `UPSTREAM_UNAVAILABLE` or `EXPORT_TOO_LARGE` in its status. Every error uses the `error` envelope with a `request_id`.
 
@@ -75,6 +78,7 @@ Nothing to run yet: this page covers the contract. To check the contract, valida
 
 ## Limits and known gaps
 
+- The five codes above are not in the `ErrorEnvelope` enum of `analytics.yaml` yet; they are added when the two files are merged into one spec ([#149](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/149) review).
 - The limits above are provisional and to be confirmed in review of [#198](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/198).
 - The service-to-service login for the data feed is not decided ([#250](https://github.com/sas-bergson/Distributed-Waste-Management-System/issues/250)).
 - The PDF library and the storage for generated files are not chosen yet.
