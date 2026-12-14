@@ -24,6 +24,10 @@ The contract is `docs/api/analytics-export.yaml` (OpenAPI 3.1), shown below. It 
 
 <swagger-ui src="../../api/analytics-export.yaml"/>
 
+If the view above shows an error, `analytics.yaml` is not published yet. This is how the contract looks when both files are present (contract 0.1.0):
+
+![Swagger UI showing the Feature 47 contract: the description, the four operations under Export (GET heatmap, POST reports, GET report status, GET download) and the schemas HeatmapProperties, Heatmap, ReportSection, ExportRequest and ExportJob.](../assets/export-contract-swagger.png)
+
 | Method and path | What it does |
 |---|---|
 | `GET /api/v1/analytics/export/heatmap` | Weighted points for a heatmap layer |
