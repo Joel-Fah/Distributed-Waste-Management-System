@@ -23,11 +23,14 @@ The export module reads figures only through the Feature 45 endpoints (`/volume/
 
 ## API
 
-The contract is `docs/api/analytics-export.yaml` (OpenAPI 3.1), shown below. It references `analytics.yaml` of Feature 45 ([#149](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/149)), so the two files must stay in the same folder; until #149 is merged, this view reports an unresolved reference.
+The contract is `docs/api/analytics-export.yaml` (OpenAPI 3.1), shown below. It references `analytics.yaml` of Feature 45 ([#149](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/149)), so the two files must stay in the same folder.
+
+!!! warning "Resolver error in the viewer is expected for now"
+    Until #149 is merged, `analytics.yaml` is not published, and the viewer shows `Resolver error at bearerAuth.$ref ... Could not resolve reference`. It is not a mistake in the contract; the screenshot below shows the view with both files present.
 
 <swagger-ui src="../../api/analytics-export.yaml"/>
 
-If the view above shows an error, `analytics.yaml` is not published yet. This is how the contract looks when both files are present (contract 0.2.0):
+The contract as rendered with both files present (contract 0.2.0):
 
 ![Swagger UI showing the Feature 47 contract: the description, the four operations under Export (GET heatmap, POST reports, GET report status, GET download) and the schemas HeatmapProperties, Heatmap, ReportSection, ExportRequest and ExportJob.](../assets/export-contract-swagger.png)
 
