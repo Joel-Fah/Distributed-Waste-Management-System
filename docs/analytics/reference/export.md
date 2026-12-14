@@ -20,7 +20,9 @@ The export module reads figures only through the Feature 45 endpoints (`/volume/
 
 ## API
 
-The contract is [`docs/api/analytics-export.yaml`](https://github.com/sas-bergson/Distributed-Waste-Management-System/blob/main/docs/api/analytics-export.yaml) (OpenAPI 3.1). It references `analytics.yaml` of Feature 45, so both files must be published side by side before it can be embedded here.
+The contract is `docs/api/analytics-export.yaml` (OpenAPI 3.1), shown below. It references `analytics.yaml` of Feature 45 ([#149](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/149)), so the two files must stay in the same folder; until #149 is merged, this view reports an unresolved reference.
+
+<swagger-ui src="../../api/analytics-export.yaml"/>
 
 | Method and path | What it does |
 |---|---|
