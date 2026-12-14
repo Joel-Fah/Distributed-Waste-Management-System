@@ -2,6 +2,9 @@
 
 **Service:** `analytics` · **Owner (IMP):** Joel-Fah · **Status:** draft (contract only; the service code is not written yet)
 
+!!! tip "TL;DR"
+    Feature 47 adds two things to the `analytics` service: a **heatmap** (weighted points for the map) and a **PDF report** that is built in the background. You start a report, poll its status, then download the file. Everything is scoped to the caller's district, and only supervisors and admins can use it. This page covers the contract only; the service code is not written yet.
+
 ## Purpose
 
 Lets a supervisor see where waste is concentrated and take it away as a document. It offers a weighted heatmap layer for the map, and an asynchronous PDF report (summary, time series, heatmap) for a district and a period.
