@@ -23,14 +23,11 @@ The export module reads figures only through the Feature 45 endpoints (`/volume/
 
 ## API
 
-The contract is `docs/api/analytics-export.yaml` (OpenAPI 3.1), shown below. It references `analytics.yaml` of Feature 45 ([#149](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/149)), so the two files must stay in the same folder.
-
-!!! warning "Resolver error in the viewer is expected for now"
-    Until #149 is merged, `analytics.yaml` is not published, and the viewer shows `Resolver error at bearerAuth.$ref ... Could not resolve reference`. It is not a mistake in the contract; the screenshot below shows the view with both files present.
+The contract is `docs/api/analytics-export.yaml` (OpenAPI 3.1), shown below. It is self-contained: the parts it shares with the waste-volume contract of Feature 45 ([#149](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/149)), such as the date and district filters and the error format, are copied under names starting with `Export`, so the two files can sit side by side without a name clash.
 
 <swagger-ui src="../../api/analytics-export.yaml"/>
 
-The contract as rendered with both files present (contract 0.2.0):
+The contract as rendered by the viewer (contract 0.3.0):
 
 ![Swagger UI showing the Feature 47 contract: the description, the four operations under Export (GET heatmap, POST reports, GET report status, GET download) and the schemas HeatmapProperties, Heatmap, ReportSection, ExportRequest and ExportJob.](../assets/export-contract-swagger.png)
 
@@ -74,17 +71,17 @@ Not implemented yet. The provisional values below will become settings:
 | `JOB_NOT_FOUND` | 404 | No such job, or it belongs to another user or tenant |
 | `JOB_NOT_READY` | 409 | The job has no file yet, or it failed |
 | `JOB_EXPIRED` | 410 | The file was removed after its retention period |
-| `READ_MODEL_NOT_READY` | 503 | The analytics read model has not finished its first poll (defined in `analytics.yaml`) |
+| `READ_MODEL_NOT_READY` | 503 | The analytics read model has not finished its first poll |
 
 A failed job reports `RENDER_FAILED`, `UPSTREAM_UNAVAILABLE` or `EXPORT_TOO_LARGE` in its status. Every error uses the `error` envelope with a `request_id`.
 
 ## Run and test locally
 
-Nothing to run yet: this page covers the contract. To check the contract, validate it together with `analytics.yaml` (for example with `openapi-spec-validator`).
+Nothing to run yet: this page covers the contract. To check the contract, validate it on its own (for example with `openapi-spec-validator`); it needs no other file.
 
 ## Limits and known gaps
 
-- The five codes above are not in the `ErrorEnvelope` enum of `analytics.yaml` yet; they are added when the two files are merged into one spec ([#149](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/149) review).
+- The shared parts are copies of `analytics.yaml` 0.3.1. If Feature 45 changes a shared rule, this file must be updated too; there is no automatic check for it yet.
 - The limits above are provisional and to be confirmed in review of [#198](https://github.com/sas-bergson/Distributed-Waste-Management-System/pull/198).
 - The service-to-service login for the data feed is not decided ([#250](https://github.com/sas-bergson/Distributed-Waste-Management-System/issues/250)).
 - The PDF library and the storage for generated files are not chosen yet.
