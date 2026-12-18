@@ -27,18 +27,18 @@ The contract is `docs/api/analytics-export.yaml` (OpenAPI 3.1), shown below. It 
 
 <swagger-ui src="../../api/analytics-export.yaml"/>
 
-The contract as rendered by the viewer (contract 0.3.0):
+The contract as rendered by the viewer (contract 0.4.0):
 
 ![Swagger UI showing the Feature 47 contract: the description, the four operations under Export (GET heatmap, POST reports, GET report status, GET download) and the schemas HeatmapProperties, Heatmap, ReportSection, ExportRequest and ExportJob.](../assets/export-contract-swagger.png)
 
 | Method and path | What it does |
 |---|---|
-| `GET /api/v1/analytics/export/heatmap` | Weighted points for a heatmap layer |
-| `POST /api/v1/analytics/export/reports` | Starts a PDF report job (`Idempotency-Key` header); answers `202` |
-| `GET /api/v1/analytics/export/reports/{job_id}` | Job status: `queued`, `running`, `succeeded`, `failed`, `expired` |
-| `GET /api/v1/analytics/export/reports/{job_id}/download` | The finished PDF |
+| `GET /v1/api/analytics/export/heatmap` | Weighted points for a heatmap layer |
+| `POST /v1/api/analytics/export/reports` | Starts a PDF report job (`Idempotency-Key` header); answers `202` |
+| `GET /v1/api/analytics/export/reports/{job_id}` | Job status: `queued`, `running`, `succeeded`, `failed`, `expired` |
+| `GET /v1/api/analytics/export/reports/{job_id}/download` | The finished PDF |
 
-**Heatmap weight.** Each location scores by its amount bucket at the end of the period: `empty` 0, `low` 1, `moderate` 2, `high` 3, `overflow` 4, `unknown` (stale) 0. A cell's raw score is the sum of its locations' scores; `weight` is the raw score divided by the largest raw score among the returned cells, so it is between 0 and 1 (all 0 if the largest is 0). With `weighting=count`, the raw score is the number of locations. The path prefix is under discussion in [#293](https://github.com/sas-bergson/Distributed-Waste-Management-System/issues/293).
+**Heatmap weight.** Each location scores by its amount bucket at the end of the period: `empty` 0, `low` 1, `moderate` 2, `high` 3, `overflow` 4, `unknown` (stale) 0. A cell's raw score is the sum of its locations' scores; `weight` is the raw score divided by the largest raw score among the returned cells, so it is between 0 and 1 (all 0 if the largest is 0). With `weighting=count`, the raw score is the number of locations. The path prefix follows the Class 03 slides (`/v1/api/...`); the gateway PRs still use `/api/v1`, see [#293](https://github.com/sas-bergson/Distributed-Waste-Management-System/issues/293).
 
 **Behaviour the spec cannot show**
 

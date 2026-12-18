@@ -2,7 +2,7 @@ openapi: 3.1.0
 
 info:
   title: DWMS Analytics API - Heatmap and PDF Export
-  version: 0.3.0
+  version: 0.4.0
   license:
     name: MIT
     identifier: MIT
@@ -11,7 +11,7 @@ info:
     Management System. It is served by the `analytics` service
     (`services/analytics/`) next to the waste-volume endpoints of Feature 45
     and is reached only through the API gateway under
-    `/api/v1/analytics/export`.
+    `/v1/api/analytics/export`.
 
     **Relation to Feature 45.** This file is self-contained: it needs no other
     file to be read. The parameters (`from`, `to`, `waste_type`, `tenant_id`,
@@ -90,7 +90,7 @@ security:
   - bearerAuth: []
 
 paths:
-  /api/v1/analytics/export/heatmap:
+  /v1/api/analytics/export/heatmap:
     get:
       operationId: getHeatmap
       summary: Weighted points for a heatmap layer
@@ -166,7 +166,7 @@ paths:
         '500': { $ref: '#/components/responses/ExportInternalError' }
         '503': { $ref: '#/components/responses/ExportServiceUnavailable' }
 
-  /api/v1/analytics/export/reports:
+  /v1/api/analytics/export/reports:
     post:
       operationId: createReportJob
       summary: Start the creation of a PDF report
@@ -210,7 +210,7 @@ paths:
           headers:
             Location:
               description: URL of the job.
-              schema: { type: string, example: /api/v1/analytics/export/reports/0b8f6c52-5d0e-4f0e-9e3a-0c6d5a1f7b21 }
+              schema: { type: string, example: /v1/api/analytics/export/reports/0b8f6c52-5d0e-4f0e-9e3a-0c6d5a1f7b21 }
             Retry-After:
               description: Seconds to wait before the first poll.
               schema: { type: integer, example: 2 }
@@ -258,7 +258,7 @@ paths:
         '500': { $ref: '#/components/responses/ExportInternalError' }
         '503': { $ref: '#/components/responses/ExportServiceUnavailable' }
 
-  /api/v1/analytics/export/reports/{job_id}:
+  /v1/api/analytics/export/reports/{job_id}:
     get:
       operationId: getReportJob
       summary: Status of a report job
@@ -296,7 +296,7 @@ paths:
                 finished_at: '2026-12-01T08:00:09Z'
                 expires_at: '2026-12-02T08:00:09Z'
                 snapshot: { as_of: '2026-12-01T07:59:58Z', consistent: true }
-                download_url: /api/v1/analytics/export/reports/0b8f6c52-5d0e-4f0e-9e3a-0c6d5a1f7b21/download
+                download_url: /v1/api/analytics/export/reports/0b8f6c52-5d0e-4f0e-9e3a-0c6d5a1f7b21/download
                 page_count: 6
                 size_bytes: 482113
                 error: null
@@ -314,7 +314,7 @@ paths:
         '404': { $ref: '#/components/responses/JobNotFound' }
         '500': { $ref: '#/components/responses/ExportInternalError' }
 
-  /api/v1/analytics/export/reports/{job_id}/download:
+  /v1/api/analytics/export/reports/{job_id}/download:
     get:
       operationId: downloadReport
       summary: Download the finished PDF
